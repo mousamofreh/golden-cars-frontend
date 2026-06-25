@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: golden-cars-frontend
+    env: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://golden-cars-backend.onrender.com/api/v1
