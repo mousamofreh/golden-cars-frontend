@@ -26,11 +26,11 @@ WORKDIR /app
 # Install pnpm
 RUN npm install -g pnpm
 
-# Copy package files
-COPY package.json pnpm-lock.yaml ./
+# Copy package.json only
+COPY package.json ./
 
-# Install production dependencies only
-RUN pnpm install --prod --frozen-lockfile
+# Install production dependencies
+RUN pnpm install --prod
 
 # Copy built application from builder
 COPY --from=builder /app/.next ./.next
